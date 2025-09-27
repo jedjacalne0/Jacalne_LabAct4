@@ -147,93 +147,110 @@ It uses right joins, so every role appears even if no users are linked, ordering
 ### Add Protected Report Endpoints
 1. routes/reportRoutes.js
 
-// const express = require('express');
-// const router = express.Router();
-// const auth = require('../middleware/auth');
-// const reportCtrl = require('../controllers/reportController');
-
-// // EXAMPLE: enable after implementing in controller
-// // router.get('/reports/users-with-roles', auth(true), reportCtrl.usersWithRoles);
-
-// // TODO: Add more once implemented in controller:
-// // router.get('/reports/users-with-profiles', auth(true), reportCtrl.usersWithProfiles);
-// // router.get('/reports/roles-right-join', auth(true), reportCtrl.rolesRightJoin);
-// // router.get('/reports/profiles-full-outer', auth(true), reportCtrl.profilesFullOuter);
-// // router.get('/reports/user-role-combos', auth(true), reportCtrl.userRoleCombos);
-// // router.get('/reports/referrals', auth(true), reportCtrl.referrals);
-// // router.get('/reports/latest-login', auth(true), reportCtrl.latestLogin);
-
-// // module.exports = router;
+         // const express = require('express');
+         // const router = express.Router();
+         // const auth = require('../middleware/auth');
+         // const reportCtrl = require('../controllers/reportController');
+         
+         // // EXAMPLE: enable after implementing in controller
+         // // router.get('/reports/users-with-roles', auth(true), reportCtrl.usersWithRoles);
+         
+         // // TODO: Add more once implemented in controller:
+         // // router.get('/reports/users-with-profiles', auth(true), reportCtrl.usersWithProfiles);
+         // // router.get('/reports/roles-right-join', auth(true), reportCtrl.rolesRightJoin);
+         // // router.get('/reports/profiles-full-outer', auth(true), reportCtrl.profilesFullOuter);
+         // // router.get('/reports/user-role-combos', auth(true), reportCtrl.userRoleCombos);
+         // // router.get('/reports/referrals', auth(true), reportCtrl.referrals);
+         // // router.get('/reports/latest-login', auth(true), reportCtrl.latestLogin);
+         
+         // // module.exports = router;
    
 2. controllers/reportController.js
 
-// const db = require('../config/db');
-
-// // === INNER JOIN example (implement this one first) ===
-// // exports.usersWithRoles = (req, res) => {
-// //   const sql = `/* fill with INNER JOIN from Part 3A */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
-
-// // === LEFT JOIN ===
-// // exports.usersWithProfiles = (req, res) => {
-// //   const sql = `/* fill with LEFT JOIN from Part 3B */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
-
-// // === RIGHT JOIN ===
-// // exports.rolesRightJoin = (req, res) => {
-// //   const sql = `/* fill with RIGHT JOIN from Part 3C */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
-
-// // === FULL OUTER (UNION) ===
-// // exports.profilesFullOuter = (req, res) => {
-// //   const sql = `/* fill with UNION of LEFT + RIGHT from Part 3D */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
-
-// // === CROSS JOIN ===
-/* // exports.userRoleCombos = (req, res) => {
-     const sql = `/* fill with CROSS JOIN from Part 3E */`;
-     db.query(sql, [], (err, rows) => {
-       if (err) return res.status(500).json({ error: err.message });
-       return res.json(rows);
-     });
-   };
-*/
-
-// // === SELF JOIN (referrals) ===
-// // exports.referrals = (req, res) => {
-// //   const sql = `/* fill with SELF JOIN from Part 3F */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
-
-// // === Latest login per user ===
-// // exports.latestLogin = (req, res) => {
-// //   const sql = `/* fill with LEFT JOIN + subquery from Part 3G */`;
-// //   db.query(sql, [], (err, rows) => {
-// //     if (err) return res.status(500).json({ error: err.message });
-// //     return res.json(rows);
-// //   });
-// // };
+         // const db = require('../config/db');
+         
+         // // === INNER JOIN example (implement this one first) ===
+         // // exports.usersWithRoles = (req, res) => {
+         // //   const sql = `/* fill with INNER JOIN from Part 3A */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
+         
+         // // === LEFT JOIN ===
+         // // exports.usersWithProfiles = (req, res) => {
+         // //   const sql = `/* fill with LEFT JOIN from Part 3B */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
+         
+         // // === RIGHT JOIN ===
+         // // exports.rolesRightJoin = (req, res) => {
+         // //   const sql = `/* fill with RIGHT JOIN from Part 3C */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
+         
+         // // === FULL OUTER (UNION) ===
+         // // exports.profilesFullOuter = (req, res) => {
+         // //   const sql = `/* fill with UNION of LEFT + RIGHT from Part 3D */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
+         
+         // // === CROSS JOIN ===
+         /* // exports.userRoleCombos = (req, res) => {
+              const sql = `/* fill with CROSS JOIN from Part 3E */`;
+              db.query(sql, [], (err, rows) => {
+                if (err) return res.status(500).json({ error: err.message });
+                return res.json(rows);
+              });
+            };
+         */
+         
+         // // === SELF JOIN (referrals) ===
+         // // exports.referrals = (req, res) => {
+         // //   const sql = `/* fill with SELF JOIN from Part 3F */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
+         
+         // // === Latest login per user ===
+         // // exports.latestLogin = (req, res) => {
+         // //   const sql = `/* fill with LEFT JOIN + subquery from Part 3G */`;
+         // //   db.query(sql, [], (err, rows) => {
+         // //     if (err) return res.status(500).json({ error: err.message });
+         // //     return res.json(rows);
+         // //   });
+         // // };
 
 ### Test with Postman
-1. Log in to obtain a JWT 
-2. For each /api/reports/... endpoint, set Authorization → Bearer Token = {{token}}.
-3. Capture screenshots of successful responses and at least one negative test (e.g., missing token → 401).
+1. Log in to obtain a JWT
+
+         Post {{baseUrl}}/auth/login
+
+         {
+           "email": "user1@example.com",
+           "password": "Pass@1234"
+         }
+
+3. For each /api/reports/... endpoint, set Authorization → Bearer Token = {{token}}.
+
+         Get {{baseUrl}}/reports/users-with-roles
+         Get {{baseUrl}}/reports/users-with-profiles
+         Get {{baseUrl}}/reports/roles-right-join
+         Get {{baseUrl}}/reports/profiles-full-outer
+         Get {{baseUrl}}/reports/user-role-combos
+         Get {{baseUrl}}/reports/referrals
+         Get {{baseUrl}}/reports/latest-login
+   
+4. Test at least one negative test (e.g., missing token → 401). Remove Token in Authorization
